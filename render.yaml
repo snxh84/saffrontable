@@ -1,0 +1,48 @@
+# =============================================================================
+# Render Blueprint — UNIFIED single-origin deploy (Express serves API + SPA + /uploads)
+# Push this folder as a repo, then in Render: "New → Blueprint".
+# =============================================================================
+services:
+  - type: web
+    name: saffron-table
+    runtime: node
+    plan: starter
+    region: oregon
+    rootDir: ./
+    buildCommand: npm run install:all && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      # Database — REQUIRED for persistence. MongoDB Atlas connection string.
+      - key: MONGODB_URI
+        sync: false
+      # Auth — REQUIRED. Long random string (e.g. `openssl rand -hex 32`).
+      - key: JWT_SECRET
+        sync: false
+        generateValue: true
+      # Frontend origin for CORS + email links (set after first deploy to your Render URL).
+      - key: CLIENT_URL
+        sync: false
+      # Payments (optional — blank = demo mode)
+      - key: RAZORPAY_KEY_ID
+        sync: false
+      - key: RAZORPAY_KEY_SECRET
+        sync: false
+      # Email (optional — blank = emails logged to console)
+      - key: SMTP_HOST
+        sync: false
+      - key: SMTP_PORT
+        value: 587
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASS
+        sync: false
+      - key: MAIL_FROM
+        value: "The Saffron Table <no-reply@yourdomain.com>"
+    # Persist admin-uploaded images. (Attach a Render disk.)
+    disk:
+      name: uploads
+      mountPath: /opt/render/project/src/server/uploads
+      sizeGB: 1

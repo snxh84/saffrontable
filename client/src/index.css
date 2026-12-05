@@ -1,0 +1,216 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ================= DESIGN TOKENS ================= */
+:root {
+  /* light theme */
+  --c-bg: 251 247 240;      /* cream */
+  --c-card: 255 255 255;
+  --c-card2: 245 239 229;   /* ivory */
+  --c-fg: 27 20 16;         /* espresso */
+  --c-muted: 122 107 92;    /* warm grey */
+  --c-line: 234 223 207;    /* sand */
+  --saffron: #e0a126;
+  --wine: #7b2d26;
+  --ink: #100c09;
+  --cream: #fbf7f0;
+  --nav-h: 76px;
+}
+
+.dark {
+  --c-bg: 13 10 8;          /* near-black */
+  --c-card: 27 20 16;       /* espresso */
+  --c-card2: 36 27 21;      /* coal */
+  --c-fg: 245 239 229;      /* ivory */
+  --c-muted: 168 152 134;   /* warm grey */
+  --c-line: 58 46 37;       /* smoke */
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  @apply bg-bg text-fg font-sans antialiased;
+  overflow-x: hidden;
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+::selection {
+  background: rgba(224, 161, 38, 0.35);
+  color: #100c09;
+}
+
+/* Scrollbars */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: rgb(var(--c-card2));
+}
+::-webkit-scrollbar-thumb {
+  background: rgb(var(--c-muted) / 0.55);
+  border-radius: 99px;
+  border: 2px solid rgb(var(--c-card2));
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--saffron);
+}
+
+@layer base {
+  h1, h2, h3, h4 {
+    @apply font-display;
+  }
+  input, select, textarea {
+    @apply font-sans;
+  }
+}
+
+@layer components {
+  /* ---------- Containers ---------- */
+  .container-x {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+  .section-pad {
+    @apply py-16 md:py-24;
+  }
+
+  /* ---------- Buttons ---------- */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold tracking-wide transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-saffron focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-gold {
+    @apply btn bg-gold-gradient text-ink shadow-gold hover:brightness-105 hover:-translate-y-0.5 active:translate-y-0;
+  }
+  .btn-dark {
+    @apply btn bg-ink text-cream hover:bg-coal hover:-translate-y-0.5 active:translate-y-0;
+  }
+  .btn-outline {
+    @apply btn border border-line bg-transparent text-fg hover:border-fg hover:bg-fg hover:text-bg;
+  }
+  .btn-outline-light {
+    @apply btn border border-cream/40 bg-transparent text-cream hover:bg-cream hover:text-ink;
+  }
+  .btn-wine {
+    @apply btn bg-wine text-cream hover:bg-wine-light hover:-translate-y-0.5;
+  }
+  .btn-ghost {
+    @apply btn bg-transparent text-fg hover:bg-fg/[0.07];
+  }
+  .btn-sm {
+    @apply px-4 py-2 text-xs;
+  }
+  .btn-lg {
+    @apply px-8 py-4 text-base;
+  }
+
+  /* ---------- Cards ---------- */
+  .card {
+    @apply rounded-2xl bg-card shadow-soft ring-1 ring-line transition-all duration-300;
+  }
+  .card-hover {
+    @apply hover:-translate-y-1 hover:shadow-card hover:ring-saffron/40;
+  }
+
+  /* ---------- Inputs ---------- */
+  .field {
+    @apply w-full rounded-xl border border-line bg-card px-4 py-3 text-sm text-fg placeholder:text-muted/70 outline-none transition-all duration-200 focus:border-saffron focus:ring-4 focus:ring-saffron/15;
+  }
+  .field-label {
+    @apply mb-1.5 block text-xs font-semibold uppercase tracking-[0.14em] text-muted;
+  }
+  .field-error {
+    @apply mt-1 text-xs font-medium text-chili;
+  }
+
+  /* ---------- Eyebrow / headings ---------- */
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.3em] text-saffron-500;
+  }
+  .eyebrow::before {
+    content: '';
+    @apply h-px w-8 bg-saffron;
+  }
+  .section-title {
+    @apply font-display text-3xl font-bold leading-tight text-fg md:text-5xl;
+  }
+
+  /* ---------- Badges / chips ---------- */
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold transition-all duration-200;
+  }
+  .badge {
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider;
+  }
+
+  /* ---------- Skeleton ---------- */
+  .skeleton {
+    @apply relative overflow-hidden bg-sand/70;
+    background-image: linear-gradient(90deg, transparent, rgba(255,255,255,0.65), transparent);
+    background-size: 400px 100%;
+    background-repeat: no-repeat;
+    animation: shimmer 1.4s linear infinite;
+  }
+
+  /* ---------- Links ---------- */
+  .link-underline {
+    @apply relative after:absolute after:-bottom-1 after:left-0 after:h-[2px] after:w-0 after:bg-saffron after:transition-all after:duration-300 hover:after:w-full;
+  }
+}
+
+/* ---------- Overlay + modal backdrop ---------- */
+.overlay-backdrop {
+  background: rgba(16, 12, 9, 0.62);
+  backdrop-filter: blur(6px);
+}
+
+/* ---------- Noise / texture for premium feel ---------- */
+.texture-dots {
+  background-image: radial-gradient(rgba(224, 161, 38, 0.14) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+/* ---------- Gold text ---------- */
+.text-gold-gradient {
+  background: linear-gradient(120deg, #f7d78b, #e0a126 45%, #f0c254);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ---------- Marquee ---------- */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 32s linear infinite;
+}
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* ---------- Focus ring for keyboard nav ---------- */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--saffron);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---------- Print (invoice) ---------- */
+@media print {
+  .no-print { display: none !important; }
+  body { background: #fff !important; }
+}
