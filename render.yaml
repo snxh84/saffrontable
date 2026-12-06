@@ -19,8 +19,8 @@ services:
       - key: MONGODB_URI
         sync: false
       # Auth — REQUIRED. Long random string (e.g. `openssl rand -hex 32`).
+      # NOTE: generateValue and sync are mutually exclusive in Render Blueprints.
       - key: JWT_SECRET
-        sync: false
         generateValue: true
       # Frontend origin for CORS + email links (set after first deploy to your Render URL).
       - key: CLIENT_URL
