@@ -6,7 +6,6 @@ services:
   - type: web
     name: saffron-table
     runtime: node
-    plan: starter
     region: oregon
     rootDir: ./
     buildCommand: npm run install:all && npm run build
@@ -41,8 +40,6 @@ services:
         sync: false
       - key: MAIL_FROM
         value: "The Saffron Table <no-reply@yourdomain.com>"
-    # Persist admin-uploaded images. (Attach a Render disk.)
-    disk:
-      name: uploads
-      mountPath: /opt/render/project/src/server/uploads
-      sizeGB: 1
+    # NOTE: persistent disk removed for the free tier (requires a paid plan).
+    # Admin-uploaded images live in server/uploads and reset on each deploy;
+    # seeded demo images come from Unsplash and are unaffected.
